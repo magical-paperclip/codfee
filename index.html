@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>codfee</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="simple-loader">☕</div>
+        <p>entering the coffee shop...</p>
+    </div>
+
+    <div id="ui-overlay">
+        <div id="crosshair">+</div>
+        
+        <div id="instructions">
+            <p>use <kbd>wasd</kbd> to move, <kbd>mouse</kbd> to look around</p>
+            <p>click on objects to learn</p>
+        </div>
+
+        <div id="learning-popup" class="hidden">
+            <div class="popup-content">
+                <button id="close-popup">×</button>
+                <h3 id="popup-title"></h3>
+                <div id="popup-body"></div>
+            </div>
+        </div>
+
+        <div id="progress">
+            <div class="progress-dots">
+                <span class="dot" data-topic="git"></span>
+                <span class="dot" data-topic="frontend"></span>
+                <span class="dot" data-topic="backend"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="three-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

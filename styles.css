@@ -1,0 +1,345 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'inter', sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    cursor: none;
+}
+
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    color: #fff;
+}
+
+.simple-loader {
+    font-size: 4rem;
+    animation: pulse 2s ease-in-out infinite;
+    margin-bottom: 20px;
+}
+
+#loading-screen p {
+    font-size: 1rem;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+#three-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 300;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+
+#crosshair.hover {
+    color: #ff6b35;
+    font-size: 24px;
+    text-shadow: 0 0 20px rgba(255, 107, 53, 0.8);
+}
+
+#instructions {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    pointer-events: none;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+#instructions p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    font-weight: 300;
+}
+
+#instructions kbd {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#instructions.fade {
+    opacity: 0.3;
+}
+
+#progress {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    pointer-events: none;
+}
+
+.progress-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.dot.completed {
+    background: #4ade80;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+.dot.current {
+    background: #ff6b35;
+    box-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+    transform: scale(1.2);
+}
+
+#learning-popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: all;
+    transition: all 0.3s ease;
+}
+
+#learning-popup.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.popup-content {
+    background: rgba(26, 26, 26, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80%;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#close-popup {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#close-popup:hover {
+    opacity: 1;
+}
+
+#popup-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #ff6b35;
+    font-weight: 500;
+}
+
+#popup-body {
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+#popup-body h4 {
+    color: #fff;
+    margin: 20px 0 10px 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+#popup-body p {
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+#popup-body ul {
+    margin: 15px 0;
+    padding-left: 20px;
+}
+
+#popup-body li {
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+#popup-body code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'courier new', monospace;
+    font-size: 0.9rem;
+    color: #4ade80;
+}
+
+#popup-body .code-block {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    font-family: 'courier new', monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+}
+
+#popup-body .highlight {
+    background: rgba(255, 107, 53, 0.2);
+    padding: 10px;
+    border-radius: 6px;
+    border-left: 3px solid #ff6b35;
+    margin: 15px 0;
+}
+
+.interactive-demo {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.demo-button {
+    background: #ff6b35;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin: 5px;
+    transition: all 0.2s ease;
+}
+
+.demo-button:hover {
+    background: #e55a2b;
+    transform: translateY(-1px);
+}
+
+.demo-output {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 10px;
+    font-family: 'courier new', monospace;
+    font-size: 0.8rem;
+    color: #4ade80;
+    min-height: 40px;
+}
+
+@media (max-width: 768px) {
+    #instructions {
+        bottom: 20px;
+        left: 20px;
+        font-size: 0.8rem;
+    }
+    
+    #progress {
+        top: 20px;
+        right: 20px;
+    }
+    
+    .popup-content {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    #popup-title {
+        font-size: 1.3rem;
+    }
+}
+
+body.pointer-locked {
+    cursor: none;
+}
+
+body.interacted #instructions {
+    opacity: 0.2;
+}
+
+* {
+    transition: opacity 0.3s ease;
+}
